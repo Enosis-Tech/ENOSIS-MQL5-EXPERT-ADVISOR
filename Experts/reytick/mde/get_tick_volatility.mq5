@@ -10,31 +10,17 @@
 // *** Update: 10/12/2025           ***
 // ************************************
 
-// ***********************
-// *** Include Headers ***
-// ***********************
-
-#include "../utils.mqh"
-
 // ************************************
 // *** Get Tick Volatility Function ***
 // ************************************
 
-double get_tick_volatility(int window_ms = 100) {
+double get_tick_volatility() {
    
    MqlTick tick_array[];
    
-   double start = GetMicrosecondCount() - window_ms;
-   
-   int received = CopyTicks(symbol_name, tick_array, COPY_TICKS_INFO, 200, Min_Tick_Volatility);
+   int received = CopyTicks(symbol_name, tick_array, COPY_TICKS_INFO, 200, 5);
    
    if (received == -1) return -1.0;
    
-   double window_sec = window_ms / 1000.0;
-   
-   double ret = received / 0.1;
-   
-   Print(ret);
-   
-   return ret;
+   return received / (100 / 1000);
 }
